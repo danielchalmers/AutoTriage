@@ -56,7 +56,8 @@ jobs:
           # OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
 ```
 
-3. Open a test issue, check the plan in the run's job summary, then set `dry-run: "false"`.
+3. In a public repository, allow the pull request trigger. GitHub [blocks `pull_request_target` by default](https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/), so under **Settings → Actions → Policies** add a policy that targets `.github/workflows/autotriage.yml` and allows the events `issues`, `issue_comment`, `pull_request_target` and `workflow_dispatch`. AutoTriage never checks out or runs pull request code.
+4. Open a test issue, check the plan in the run's job summary, then set `dry-run: "false"`.
 
 To triage existing items once, run the workflow manually with `issues` left blank. Time-based policy rules, such as the example's stale handling, only fire from a scheduled sweep, so add [`autotriage-backlog.yml`](./examples/workflows/autotriage-backlog.yml) if your policy has them.
 
